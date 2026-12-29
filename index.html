@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QRIS Anime Template</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, sans-serif; }
+    body { background: #0f172a; color: #f8fafc; padding: 16px; display: flex; justify-content: center; }
+    .app { width: 100%; max-width: 420px; background: #1e293b; border-radius: 16px; padding: 16px; }
+    h1 { font-size: 18px; margin-bottom: 12px; text-align: center; }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    button, label {
+      border: none; border-radius: 10px; padding: 10px 12px; font-size: 13px;
+      cursor: pointer; background: #334155; color: #fff; flex: 1; text-align: center;
+    }
+    button.active { background: #38bdf8; color: #0f172a; font-weight: 700; }
+    input[type="text"], input[type="file"] {
+      width: 100%; padding: 10px; border-radius: 10px; border: 1px solid #475569;
+      background: #0f172a; color: #fff; margin-bottom: 10px;
+    }
+    .poster {
+      position: relative; width: 100%; aspect-ratio: 3 / 4; border-radius: 14px;
+      overflow: hidden; background: linear-gradient(135deg, #facc15, #ea580c);
+      display: flex; flex-direction: column; justify-content: space-between; padding: 16px;
+    }
+    .badge { background: rgba(0,0,0,.75); padding: 6px 10px; border-radius: 8px; font-size: 12px; align-self: flex-start; }
+    .qr-box {
+      background: #fff; color: #0f172a; border-radius: 12px; padding: 10px;
+      text-align: center; width: 62%; margin: auto;
+    }
+    .qr-box img { width: 100%; max-height: 170px; object-fit: contain; display: none; border-radius: 8px; }
+    .footer { background: rgba(0,0,0,.8); border-radius: 10px; padding: 10px; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <h1>QRIS ALL PAYMENT</h1>
+
+    <div class="row">
+      <button class="active" onclick="setTheme('naruto', this)">Naruto</button>
+      <button onclick="setTheme('itachi', this)">Itachi</button>
+      <button onclick="setTheme('gojo', this)">Gojo</button>
+    </div>
+
+    <input id="storeName" type="text" placeholder="Nama Toko / Brand" value="NAME KAMU" oninput="updateInfo()" />
+    <input id="waNum" type="text" placeholder="Nomor WhatsApp" value="0838-3265-8723" oninput="updateInfo()" />
+    <input id="qrInput" type="file" accept="image/*" onchange="loadQr(event)" />
+
+    <div id="poster" class="poster">
+      <div class="badge" id="themeLabel">TEMA: NARUTO</div>
+      <div class="qr-box">
+        <img id="qrPreview" alt="QRIS" />
+        <div id="qrPlaceholder">PASANG FOTO QR</div>
+      </div>
+      <div class="footer">
+        <div id="storeText">NAME KAMU</div>
+        <div id="waText">WA: 0838-3265-8723</div>
+        <small>Waspada penipuan, pastikan pakai admin resmi.</small>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const themes = {
+      naruto: { bg: 'linear-gradient(135deg, #facc15, #ea580c)', label: 'TEMA: NARUTO' },
+      itachi: { bg: 'linear-gradient(135deg, #7f1d1d, #09090b)', label: 'TEMA: ITACHI' },
+      gojo:   { bg: 'linear-gradient(135deg, #38bdf8, #1d4ed8)', label: 'TEMA: GOJO' }
+    };
+    function setTheme(key, btn) {
+      document.querySelectorAll('.row button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const poster = document.getElementById('poster');
+      poster.style.background = themes[key].bg;
+      document.getElementById('themeLabel').textContent = themes[key].label;
+    }
+    function updateInfo() {
+      document.getElementById('storeText').textContent = document.getElementById('storeName').value || 'NAME KAMU';
+      document.getElementById('waText').textContent = 'WA: ' + (document.getElementById('waNum').value || '-');
+    }
+    function loadQr(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = document.getElementById('qrPreview');
+        img.src = reader.result;
+        img.style.display = 'block';
+        document.getElementById('qrPlaceholder').style.display = 'none';
+      };
+      reader.readAsDataURL(file);
+    }
+  </script>
+</body>
+</html>
